@@ -1,0 +1,74 @@
+package br.senac.sp.relogio;
+
+public class Relogio {
+    private Numero horas;
+    private Numero minutos;
+    private Numero segundos;
+    private boolean regressivo;
+    private boolean pausado;
+
+    public Relogio(int horas, int minutos, int segundos) {
+        this.horas = new Numero(horas, 24);
+        this.minutos = new Numero(minutos, 60);
+        this.segundos = new Numero(segundos, 60);
+        this.regressivo = false;
+        this.pausado = false;
+    }
+
+    public void pausar() {
+        pausado = true;
+    }
+
+    public void continuar() {
+        pausado = false;
+    }
+
+    public void reverter() {
+        regressivo = !regressivo;
+    }
+
+    public void setTempo(int horas, int minutos, int segundos) {
+        this.horas.setValor(horas);
+        this.minutos.setValor(minutos);
+        this.segundos.setValor(segundos);
+    }
+
+    public String getTempo() {
+        return String.format("%02d:%02d:%02d",
+                horas.getValor(),
+                minutos.getValor(),
+                segundos.getValor());
+    }
+
+    public void tic() {
+        if (pausado) return;
+
+        if (regressivo) {
+            ticRegressivo();
+        } else {
+            ticProgressivo();
+        }
+    }
+
+    private void ticProgressivo() {
+        if (segundos.incrementar()) {         
+            if (minutos.incrementar()) {     
+                horas.incrementar();          
+            }
+        }
+    }
+
+    private void ticRegressivo() {
+        if (segundos.decrementar()) {     
+            if (minutos.decrementar()) {       
+                horas.decrementar();          
+            }
+        }
+
+        if (horas.getValor() == 0 &&
+            minutos.getValor() == 0 &&
+            segundos.getValor() == 0) {
+            pausado = true;
+        }
+    }
+}
