@@ -32,4 +32,8 @@ public class Numero {
             this.valor = valor;
         }
     }
+
+    public int getlimite() {
+        return limite;
+    }
 }

@@ -51,16 +51,19 @@ public class Relogio {
     }
 
     private void ticProgressivo() {
-        if (segundos.incrementar()) {         
-            if (minutos.incrementar()) {     
+        segundos.incrementar();
+        if (segundos.getValor()==0) { 
+            minutos.incrementar();        
+            if (minutos.getValor() == 0) {     
                 horas.incrementar();          
             }
         }
     }
 
     private void ticRegressivo() {
-        if (segundos.decrementar()) {     
-            if (minutos.decrementar()) {       
+        if (segundos.getValor() == segundos.getlimite()) {
+            minutos.decrementar();     
+            if (minutos.getValor() == minutos.getlimite()) {       
                 horas.decrementar();          
             }
         }
